@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>John &amp; Vicki's · Staff</title>
+<meta name="robots" content="noindex,nofollow"><title>John &amp; Vicki's · Staff</title>
 <meta name="description" content="Coffee, pizza and ice cream at 4515 Dean Martin Drive, Las Vegas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1015,6 +1015,25 @@ body.admin:after{opacity:.35!important}
  #site .plate .ico.pic.cp img{height:300px!important}
  #site .plate h3{font-size:21px!important}
 }
+/* v6b: keep icon tile still + centered, no overlap */
+#site .plate .ico,#site .plate:hover .ico,#site .plate .ico.pic,#site .plate:hover .ico.pic{transform:none!important;rotate:none!important;position:relative!important;left:0!important;top:0!important;margin:0 0 10px!important;display:grid!important;place-items:center!important;overflow:hidden!important;z-index:0}
+#site .plate .ico.pic.cp,#site .plate:hover .ico.pic.cp{overflow:visible!important}
+#site .plate .ico.pic img,#site .plate:hover .ico.pic img{position:static!important;margin:0 auto!important;display:block;transform:none!important;object-position:center!important}
+#site .plate:hover .ico.pic:not(.cp) img{transform:scale(1.05)!important}
+#site .plate h3,#site .plate .price{position:relative;z-index:1}
+/* ===== V7: SILVER + RED, DARK (silver-led) ===== */
+:root{--m1:#2a2d33;--m2:#c9ced6;--m3:#f1f3f6;--pk:#e23a3a;--glass:rgba(220,226,236,.06);--glass2:rgba(220,226,236,.12);--line:rgba(205,211,222,.24);--tx:#f6f7fa;--tx2:rgba(232,236,242,.72)}
+html,body{background:#050607}
+body:before{background:radial-gradient(50% 50% at 10% 0%,rgba(190,198,212,.30),transparent 70%),radial-gradient(45% 45% at 100% 30%,rgba(120,126,138,.35),transparent 70%),radial-gradient(60% 50% at 50% 110%,rgba(200,30,36,.22),transparent 70%)!important}
+body:after{opacity:1}
+#site h1 em,#site h2 em{background:linear-gradient(90deg,#9ea5b0,#f4f6fa 55%,#ff5a5a)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#site .plate,#site .fc,#site .card,.drawer,.sheet,.card{background:linear-gradient(160deg,rgba(210,216,226,.10),rgba(20,22,26,.72))!important;border-color:rgba(205,211,222,.28)!important}
+#site .plate .ico,#site .plate .ico.pic{background:radial-gradient(circle at 50% 35%,rgba(222,227,236,.55),rgba(38,41,48,.55) 75%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important}
+#site .plate h3{color:#fff}
+.grp{border-color:rgba(205,211,222,.2)!important}
+.tab,.chip{border-color:rgba(205,211,222,.3)!important}
+#site .plate .ico.pic.pz img{width:330px!important;max-width:92%!important;height:auto!important}
+@media(max-width:720px){#site .plate .ico.pic.pz img{width:230px!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
@@ -1144,22 +1163,22 @@ const O={
  cadd:{id:'Add coffee',type:'many',c:[['Add coffee to vanilla',1]]},
  sadd:{id:'Add on',type:'many',c:[['Extra bread',2],['Side of San Marzano marinara',1.5]]}
 };
-const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
+const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp'],i_shake:['cup5','cp'],i_pint:['cup6','cp'],marg:['pz0','pz'],pepp:['pz1','pz'],diav:['pz2','pz'],quat:['pz3','pz'],mush:['pz4','pz'],arug:['pz5','pz'],bianca:['pz6','pz']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
 // id, cat, name, desc, price, veg, opts, icon, tag
 Object.assign(IC,{donut:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5 10c2 1 2.5 2.5 3.8 2.5s1.7-1.8 3.2-1.8 1.8 1.8 3.2 1.8S17 11 19 10"/><path d="M9 6.5l.8.6M15 6l-.6.8M7.5 16l1 .5M16 16.5l-.8-.6M12 18.5v.01"/>',shake:'<path d="M6 8h12l-1.5 12a1.5 1.5 0 0 1-1.5 1.3H9A1.5 1.5 0 0 1 7.5 20L6 8z"/><path d="M6 8c0-2 2-3 3.5-2.5C10 4 11.5 3.5 12.5 4.5 14 4 16 5 18 8"/><path d="M13 4.5l2-3"/><path d="M7 13h10"/>',pint:'<path d="M6 7h12l-1.2 13a1.5 1.5 0 0 1-1.5 1.3H8.7A1.5 1.5 0 0 1 7.2 20L6 7z"/><path d="M5 7h14"/><path d="M7 11h10M7.4 16h9.2"/>'});
 const ITEMS=[
 ['d_xmas','Doughnuts','Mini Dripped Marbled Green Red White','Our Christmas drip: a fresh mini doughnut with white icing and green and red marbled drizzle running down the sides.',0.99,1,[],'donut','Popular','1 mini doughnut','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
-['d_xmas_4','Doughnuts','Mini Dripped Marbled Green Red White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
+['d_xmas_4','Doughnuts','Mini Dripped Marbled Green Red White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
 ['d_bbpw','Doughnuts','Mini Dripped Marbled Black Blue Purple White','A bold night-sky drip. Black, blue and purple icing marbles over a white base on a soft, fluffy mini doughnut.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
-['d_bbpw_4','Doughnuts','Mini Dripped Marbled Black Blue Purple White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
+['d_bbpw_4','Doughnuts','Mini Dripped Marbled Black Blue Purple White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
 ['d_row','Doughnuts','Mini Dripped Marbled Red Orange White','A warm sunset drip in red and orange over white icing, finished by hand.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
-['d_row_4','Doughnuts','Mini Dripped Marbled Red Orange White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
+['d_row_4','Doughnuts','Mini Dripped Marbled Red Orange White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
 ['d_fg','Doughnuts','Mini Dripped Marbled Fluorescent Green Black','Electric fluorescent green icing marbled with black, thick and glossy, over a soft mini doughnut. Hard to miss.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
-['d_fg_4','Doughnuts','Mini Dripped Marbled Fluorescent Green Black 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
+['d_fg_4','Doughnuts','Mini Dripped Marbled Fluorescent Green Black 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
 ['d_gpbw','Doughnuts','Mini Dripped Marbled Green Purple Black White','Green, purple and black icing dripped over a white coat. Loud, colorful and fun.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
-['d_gpbw_4','Doughnuts','Mini Dripped Marbled Green Purple Black White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
+['d_gpbw_4','Doughnuts','Mini Dripped Marbled Green Purple Black White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
 ['d_rwb','Doughnuts','Mini Dripped Marbled Red White Blue','Patriotic drip: red, white and blue icing marbled over a soft, fluffy mini doughnut.',0.99,1,[],'donut','Popular','1 mini doughnut','Mini yeast doughnut, vanilla icing, red, white and blue marbled drip',['#d8142f','#ffffff','#1e4fd0']],
-['d_rwb_4','Doughnuts','Mini Dripped Marbled Red White Blue 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red, white and blue marbled drip',['#d8142f','#ffffff','#1e4fd0']],
+['d_rwb_4','Doughnuts','Mini Dripped Marbled Red White Blue 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup..',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red, white and blue marbled drip',['#d8142f','#ffffff','#1e4fd0']],
 ['c_cvc','Coffee','Iced Coco Vanilla Café','Iced espresso with cocoa and vanilla over milk. Smooth, chocolatey and sweet.',5.89,1,[],'glass','Popular','16 oz','Espresso, cocoa, vanilla, milk, ice'],
 ['c_cvcc','Coffee','Iced Coco Vanilla Caramel Café','Our cocoa vanilla café with a ribbon of caramel through the cup.',5.89,1,[],'glass','','16 oz','Espresso, cocoa, vanilla, caramel, milk, ice'],
 ['c_vaf','Coffee','Iced Vanilla Affogato Café','Cold espresso poured over a scoop of vanilla ice cream. Part coffee, part dessert.',5.89,1,[],'affo','','16 oz','Espresso, vanilla ice cream, milk, ice'],
@@ -1222,7 +1241,7 @@ function draw(){
  const L=ITEMS.filter(i=>(q?true:i.cat===cur)&&(!v||i.veg)&&(!p||i.tag==='Popular')&&(!q||(i.name+' '+i.desc+' '+i.ing).toLowerCase().includes(q)));
  if(!q)L.sort((a,b)=>(/_4$/.test(a.id)?1:0)-(/_4$/.test(b.id)?1:0));
  $('#count').textContent=L.length+' '+(L.length===1?'item':'items');
- let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const gk=i.cat==='Doughnuts'&&!q?(/_4$/.test(i.id)?'4-Packs':'Singles'):'';const gh=gk&&gk!==_g?`<h4 class="grp">${gk==='Singles'?'Singles · $1 each':'4-Packs · 4 × $0.99 = $3.96'}</h4>`:'';_g=gk||_g;const so=cfg.soldOut.includes(i.id);const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}${so?'<span class="tag hot">Sold out</span>':''}</div><span class="add" aria-hidden="true">+</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
+ let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const gk=i.cat==='Doughnuts'&&!q?(/_4$/.test(i.id)?'4-Packs':'Singles'):'';const gh=gk&&gk!==_g?`<h4 class="grp">${gk==='Singles'?'Singles · $1 each':'4-Packs · $3.96 each'}</h4>`:'';_g=gk||_g;const so=cfg.soldOut.includes(i.id);const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}${so?'<span class="tag hot">Sold out</span>':''}</div><span class="add" aria-hidden="true">+</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
 }
 $('#plates').addEventListener('click',e=>{const el=e.target.closest('.plate');if(el&&!el.classList.contains('so'))openSheet(el.dataset.id)});
 $('#plates').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('plate')){e.preventDefault();e.target.click()}});

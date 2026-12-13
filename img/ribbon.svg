@@ -1,20 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <defs>
-<linearGradient id="c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#480006"/><stop offset=".35" stop-color="#f00a10"/><stop offset=".6" stop-color="#ff2418"/><stop offset="1" stop-color="#680008"/></linearGradient>
-<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".45" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#ffb0a0" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8873"/><stop offset=".3" stop-color="#ece5cf"/><stop offset=".55" stop-color="#b3ac94"/><stop offset=".8" stop-color="#e6dfc8"/><stop offset="1" stop-color="#7f7a67"/></linearGradient>
+<linearGradient id="c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a0004"/><stop offset=".4" stop-color="#b8101a"/><stop offset=".65" stop-color="#d81a20"/><stop offset="1" stop-color="#400006"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c7078"/><stop offset=".25" stop-color="#f2f4f8"/><stop offset=".5" stop-color="#9aa0aa"/><stop offset=".75" stop-color="#e8ebf0"/><stop offset="1" stop-color="#5a5e66"/></linearGradient>
+<linearGradient id="s2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a3d44"/><stop offset=".4" stop-color="#cfd3da"/><stop offset=".6" stop-color="#8b9099"/><stop offset="1" stop-color="#2c2e34"/></linearGradient>
 <filter id="g" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
 </defs>
-<path d="M-120 760 C 260 600 640 760 1010 430 C 1180 280 1330 250 1560 90 L1560 340 C1400 430 1260 540 1090 660 C 760 930 330 920 -120 940 Z" fill="url(#c)"/>
-<path d="M-120 760 C 260 600 640 760 1010 430 C 1180 280 1330 250 1560 90 L1560 340 C1400 430 1260 540 1090 660 C 760 930 330 920 -120 940 Z" fill="url(#h)"/>
-<path d="M-120 760 C 260 600 640 760 1010 430 C 1180 280 1330 250 1560 90" fill="none" stroke="#ff2f2f" stroke-width="10" filter="url(#g)" opacity=".9"/>
-<path d="M-120 760 C 260 600 640 760 1010 430 C 1180 280 1330 250 1560 90" fill="none" stroke="#ffcfc8" stroke-width="2.5"/>
-<path d="M-120 470 C 330 470 760 300 1140 60 L1140 150 C 770 390 340 600 -120 600 Z" fill="url(#s)" opacity=".5"/>
-<path d="M-120 470 C 330 470 760 300 1140 60" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-<path d="M-120 600 C 340 600 770 390 1140 150" fill="none" stroke="#ff2f2f" stroke-width="4" filter="url(#g)"/>
-<path d="M-120 600 C 340 600 770 390 1140 150" fill="none" stroke="#ff857a" stroke-width="1.6"/>
-<g stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="#fff" fill-opacity=".85">
-<path d="M1020 40H1180V110H1300M1180 110V200H1400M1100 0V90M1300 110V30H1440M1250 200V290H1440" fill="none"/>
-<circle cx="1020" cy="40" r="4"/><circle cx="1180" cy="200" r="4"/><circle cx="1300" cy="110" r="4"/><circle cx="1400" cy="200" r="4"/><circle cx="1440" cy="30" r="4"/><circle cx="1250" cy="290" r="4"/>
-</g>
+<!-- wide silver ribbon, runs edge to edge -->
+<path d="M-200 520 C 260 520 700 330 1100 90 C 1250 0 1400 -40 1700 -120 L1700 120 C1400 190 1250 240 1100 330 C 720 560 300 740 -200 740 Z" fill="url(#s)" opacity=".62"/>
+<path d="M-200 520 C 260 520 700 330 1100 90 C 1250 0 1400 -40 1700 -120" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+<path d="M-200 740 C 300 740 720 560 1100 330 C 1250 240 1400 190 1700 120" fill="none" stroke="#d9dde3" stroke-opacity=".7" stroke-width="2"/>
+<!-- second silver band lower -->
+<path d="M-200 900 C 300 820 640 900 1000 640 C 1200 500 1400 420 1700 300 L1700 420 C1400 520 1200 620 1060 730 C 700 1000 300 1000 -200 1040 Z" fill="url(#s2)" opacity=".5"/>
+<path d="M-200 900 C 300 820 640 900 1000 640 C 1200 500 1400 420 1700 300" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<!-- slim red accent ribbon -->
+<path d="M-200 600 C 300 620 700 440 1100 210 C 1250 130 1400 90 1700 20" fill="none" stroke="#ff2f2f" stroke-width="9" filter="url(#g)" opacity=".8"/>
+<path d="M-200 600 C 300 620 700 440 1100 210 C 1250 130 1400 90 1700 20" fill="none" stroke="#ff9a92" stroke-width="1.8"/>
+<path d="M-200 960 C 300 900 700 960 1060 760 C 1250 650 1400 590 1700 480 L1700 520 C1400 620 1250 690 1090 800 C 740 1040 300 1040 -200 1050 Z" fill="url(#c)" opacity=".7"/>
 </svg>
