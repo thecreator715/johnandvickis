@@ -1052,6 +1052,8 @@ body:after{opacity:1}
 .lrow input{width:78px;padding:8px;border-radius:10px;border:1px solid rgba(205,211,222,.3);background:rgba(0,0,0,.35);color:#fff;text-align:center;font:600 14px Jost,sans-serif}
 #site .plate .ico.pic.pz img[src*="pint"]{width:280px!important}
 @media(max-width:720px){#site .plate .ico.pic.pz img[src*="pint"]{width:200px!important}}
+#site .plate .ico.pic.cp.pt img{height:auto!important;width:430px!important;max-width:94%!important}
+@media(max-width:720px){#site .plate .ico.pic.cp.pt img{width:300px!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
@@ -1181,7 +1183,7 @@ const O={
  cadd:{id:'Add coffee',type:'many',c:[['Add coffee to vanilla',1]]},
  sadd:{id:'Add on',type:'many',c:[['Extra bread',2],['Side of San Marzano marinara',1.5]]}
 };
-const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp'],i_shake:['cup5','cp'],vicki:['pz7','pz'],john:['pz8','pz'],i_pint:['pint','pz'],i_mpint:['pint','pz'],i_mshake:['cup7','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
+const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp'],i_shake:['cup5','cp'],vicki:['pz7','pz'],john:['pz8','pz'],i_pint:['pint','cp pt'],i_mpint:['pint','cp pt'],i_mshake:['cup7','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
 // id, cat, name, desc, price, veg, opts, icon, tag
 Object.assign(IC,{donut:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5 10c2 1 2.5 2.5 3.8 2.5s1.7-1.8 3.2-1.8 1.8 1.8 3.2 1.8S17 11 19 10"/><path d="M9 6.5l.8.6M15 6l-.6.8M7.5 16l1 .5M16 16.5l-.8-.6M12 18.5v.01"/>',shake:'<path d="M6 8h12l-1.5 12a1.5 1.5 0 0 1-1.5 1.3H9A1.5 1.5 0 0 1 7.5 20L6 8z"/><path d="M6 8c0-2 2-3 3.5-2.5C10 4 11.5 3.5 12.5 4.5 14 4 16 5 18 8"/><path d="M13 4.5l2-3"/><path d="M7 13h10"/>',pint:'<path d="M6 7h12l-1.2 13a1.5 1.5 0 0 1-1.5 1.3H8.7A1.5 1.5 0 0 1 7.2 20L6 7z"/><path d="M5 7h14"/><path d="M7 11h10M7.4 16h9.2"/>'});
 const ITEMS=[
