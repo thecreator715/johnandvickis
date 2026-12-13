@@ -998,6 +998,23 @@ body.admin:after{opacity:.35!important}
 }
 #site .plate .ico.pic.dn img{width:92px!important;height:auto!important;max-width:none!important;aspect-ratio:464/368}
 @media(max-width:720px){#site .plate .ico.pic.dn img{width:62px!important}}
+/* v6 menu cards: 3x bigger icons, image on top */
+#site .plate{grid-template-columns:minmax(0,1fr) auto!important;row-gap:6px!important}
+#site .plate .ico,#site .plate .ico.pic{grid-column:1/-1!important;grid-row:1!important;width:100%!important;height:270px!important;border-radius:26px!important;margin-bottom:8px}
+#site .plate .ico.pic.cp{height:400px!important}
+#site .plate .ico.pic.dn img{width:276px!important;max-width:92%!important}
+#site .plate .ico.pic.cp img{height:372px!important;width:auto!important}
+#site .plate .ico:not(.pic) svg{width:120px!important;height:120px!important}
+#site .plate h3{grid-column:1!important;grid-row:2!important;font-size:24px!important}
+#site .plate .price{grid-column:2!important;grid-row:2!important}
+#site .plate p,#site .plate p.ing,#site .plate .tags{grid-column:1/-1!important;grid-row:auto!important}
+@media(max-width:720px){
+ #site .plate .ico,#site .plate .ico.pic{height:210px!important;width:100%!important}
+ #site .plate .ico.pic.cp{height:330px!important}
+ #site .plate .ico.pic.dn img{width:190px!important}
+ #site .plate .ico.pic.cp img{height:300px!important}
+ #site .plate h3{font-size:21px!important}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
