@@ -1156,15 +1156,15 @@ body:after{opacity:1}
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Customize item"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-label="Your pickup order"></aside>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.__PUBLIC_PAGE=1;
-const $=s=>document.querySelector(s);
+<script>
+window.__PUBLIC_PAGE=1;const $=s=>document.querySelector(s);
 // awning
 const fillAw=()=>document.querySelectorAll('#awning,.awn').forEach(a=>a.innerHTML='<div></div>'.repeat(Math.ceil(innerWidth/60)+2));fillAw();
 addEventListener('resize',fillAw);
 // marquee
 (()=>{const w=['Good morning','Coffee','Pizza','Ice Cream','Sweet life','Eat well','Cheers','Enjoy'];const s=w.map(x=>x+'<span>✦</span>').join('');$('#mq').innerHTML=s+s+s+s})();
 // how it works
-const D=[['Step 1','Order','Online','Choose your items and place a pre-order in a few taps.'],['Step 2','Wait','Times TBA','We’ll announce pickup times. Hours are to be announced.'],['Step 3','Pick up','Outside, 4515','Come to the restaurant at 4515 Dean Martin Drive. We’ll bring it out.']];
+const D=[['Step 1','Order','Online','Choose your items, then pay online. All payments are online.'],['Step 2','Wait','Times TBA','We’ll announce pickup times. Hours are to be announced.'],['Step 3','Pick up','Outside, 4515','Come to 4515 Dean Martin Drive and give your name. We’ll bring it out.']];
 $('#arches').innerHTML=D.map(d=>`<button class="dcard reveal" aria-expanded="true"><small>${d[0]}</small><h3>${d[1]}</h3><div class="time">${d[2]}</div><p class="more">${d[3]}</p></button>`).join('');
 document.querySelectorAll('.dcard').forEach(c=>c.onclick=()=>c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true'));
 /* ===== helpers ===== */
@@ -1348,7 +1348,7 @@ $('#sheet').addEventListener('change',e=>{const i=e.target.closest('input[data-g
 function closeSheet(){$('#sheet').classList.remove('open');if(!$('#drawer').classList.contains('open')){$('#scrim').classList.remove('on');document.body.classList.remove('lock')}sh=null}
 /* ===== drawer / checkout ===== */
 const PAYPAL='divercityrecords@gmail.com';
-const CO={pay:'store',tipC:'',step:0,date:'',time:'',tip:0,name:'',phone:'',email:'',vehicle:'',notes:'',err:'',placed:null,unsub:null};
+const CO={pay:'paypal',tipC:'',step:0,date:'',time:'',tip:0,name:'',phone:'',email:'',vehicle:'',notes:'',err:'',placed:null,unsub:null};
 function openDrawer(){CO.step=cart.length?CO.step:0;renderDrawer();$('#drawer').classList.add('open');$('#scrim').classList.add('on');document.body.classList.add('lock');setTimeout(()=>{const b=$('#drawer .x');b&&b.focus()},60)}
 function closeDrawer(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');document.body.classList.remove('lock')}
 $('#scrim').onclick=()=>{if($('#sheet').classList.contains('open'))closeSheet();else closeDrawer()};
@@ -1398,12 +1398,12 @@ function renderDrawer(){
   body=`<div class="rev"><div class="revbox"><span class="eyebrow">Pickup</span><b>${fmtD(CO.date)} · ${fmtT(CO.time)}</b><small>Outside the restaurant · 4515 Dean Martin Drive</small><button class="lnk" data-a="goto" data-s="1">Change</button></div>
   <div class="revbox"><span class="eyebrow">Contact</span><b>${esc(CO.name)}</b><small>${esc(CO.phone)}${CO.email?' · '+esc(CO.email):''}${CO.vehicle?'<br>'+esc(CO.vehicle):''}</small><button class="lnk" data-a="goto" data-s="2">Change</button></div>
   <div class="revbox"><span class="eyebrow">Items · ${count()}</span>${cart.map(l=>`<div class="rl"><span>${l.qty} × ${esc(l.name)}${l.opts.length?`<small>${l.opts.map(esc).join(', ')}</small>`:''}</span><b>${money(lineTotal(l))}</b></div>`).join('')}<button class="lnk" data-a="goto" data-s="0">Edit bag</button></div>
-  <div class="revbox pay"><span class="eyebrow">How would you like to pay?</span><div class="payopts"><button class="popt${CO.pay==='store'?' on':''}" data-a="paysel" data-v="store"><i></i><span><b>Pay in person</b><small>Pay at pickup with cash, card or XRP. Nothing is charged online.</small></span></button><button class="popt${CO.pay==='paypal'?' on':''}" data-a="paysel" data-v="paypal"><i></i><span><b>Pay now with PayPal</b><small>Opens PayPal with your items and total ${money(totalAmt())}. Your order is ready as soon as it is paid.</small></span></button></div></div>
+  <div class="revbox pay"><span class="eyebrow">Payment</span><b>Pay online with PayPal</b><small>All orders are paid online. You’ll pay ${money(totalAmt())} securely on PayPal, and your order is ready as soon as it is paid. Nothing is paid at pickup.</small></div>
   ${cfg.paused?'<p class="err">Online ordering is paused right now.</p>':''}${CO.err?`<p class="err">${CO.err}</p>`:''}</div>`;
-  foot=`${summaryBlock()}<div class="btnrow"><button class="btn ghost" data-a="back">Back</button><button class="btn big" data-a="place" ${cfg.paused?'disabled':''}>${CO.pay==='paypal'?'Place order & pay with PayPal':'Place order · pay at pickup'} · ${money(totalAmt())}</button></div>`}
+  foot=`${summaryBlock()}<div class="btnrow"><button class="btn ghost" data-a="back">Back</button><button class="btn big" data-a="place" ${cfg.paused?'disabled':''}>Place order & pay online · ${money(totalAmt())}</button></div>`}
  D.innerHTML=head+`<div class="d-body">${body}</div>`+(foot?`<div class="d-foot">${foot}</div>`:'');
 }
-function howBlock(){return `<details class="how" ${cart.length?'':'open'}><summary>How ordering works</summary><ol><li><b>Pick your items</b><span>Tap anything on the menu and add it to your bag.</span></li><li><b>Choose a pickup time</b><span>Select a day and time. We confirm by text.</span></li><li><b>Pay your way</b><span>Pay in person at pickup, or pay up front with PayPal.</span></li><li><b>Pick it up</b><span>Come to 4515 Dean Martin Drive. We bring it out to you.</span></li></ol></details>`}
+function howBlock(){return `<details class="how" ${cart.length?'':'open'}><summary>How ordering works</summary><ol><li><b>Pick your items</b><span>Tap anything on the menu and add it to your bag.</span></li><li><b>Choose a pickup time</b><span>Select a day and time. We confirm by text.</span></li><li><b>Pay online</b><span>All orders are paid online with PayPal. No payment at pickup.</span></li><li><b>Pick it up by name</b><span>Come to 4515 Dean Martin Drive and give us your name. We bring it out to you.</span></li></ol></details>`}
 function ppUrl(o){const q=[['cmd','_cart'],['upload','1'],['business',PAYPAL],['currency_code','USD'],['invoice',o.no],['no_shipping','1'],['no_note','1'],['item_name_0','x']];q.pop();
  let n=0;o.items.forEach(l=>{n++;q.push(['item_name_'+n,(l.name+(l.opts&&l.opts.length?' ('+l.opts.join(', ')+')':'')).slice(0,120)],['amount_'+n,Number(l.unit).toFixed(2)],['quantity_'+n,String(l.qty)])});
  if(o.tip>0){n++;q.push(['item_name_'+n,'Tip'],['amount_'+n,Number(o.tip).toFixed(2)],['quantity_'+n,'1'])}
