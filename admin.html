@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>John &amp; Vicki's · Staff</title>
+<title>John &amp; Vicki's · Staff</title>
 <meta name="description" content="Coffee, pizza and ice cream at 4515 Dean Martin Drive, Las Vegas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -971,16 +971,33 @@ body.admin:after{opacity:.35!important}
 .rng{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}.rng button:not(.a-btn){padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.06);color:#fff4f6;border:1px solid rgba(255,100,100,.3);font:600 13px var(--sans);cursor:pointer}.rng button.on{background:linear-gradient(135deg,#ff3b3b,#a30712);border-color:#ffb0a8}
 .kp div{position:relative;overflow:hidden}.ks{display:block;font-size:12px;color:#f1c9cc;margin-top:4px}.ks em{font-style:normal;font-weight:700}.up{color:#7dffb0}.dn2{color:#ff8a8f}.sp{position:absolute;right:10px;bottom:10px;width:70px;opacity:.9}
 .ch{width:100%;height:auto;display:block}
-.dn{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center}.dn ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}.dn li{display:flex;align-items:center;gap:8px}.dn li i{width:10px;height:10px;border-radius:3px}.dn li b{margin-left:auto}
+.dnut{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center}.dnut ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}.dnut li{display:flex;align-items:center;gap:8px}.dnut li i{width:10px;height:10px;border-radius:3px}.dnut li b{margin-left:auto}
 .hb{display:flex;align-items:flex-end;gap:5px;height:150px}.hb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.hb i{width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#ff3b3b,#7a040d);box-shadow:0 0 12px rgba(255,26,46,.4)}.hb span{font-size:9px;color:#c98a90}
 .heat{display:grid;gap:3px;overflow-x:auto}.hr{display:grid;grid-template-columns:36px repeat(18,1fr);gap:3px;align-items:center;min-width:520px}.hr>span:first-child{font-size:11px;color:#c98a90}.hh span{font-size:9px;color:#c98a90;text-align:center}.hc{height:22px;border-radius:5px}
-.br.wide2{grid-template-columns:200px 1fr auto}@media(max-width:700px){.br.wide2{grid-template-columns:110px 1fr auto}.dn{grid-template-columns:110px 1fr}}
+.br.wide2{grid-template-columns:200px 1fr auto}@media(max-width:700px){.br.wide2{grid-template-columns:110px 1fr auto}.dnut{grid-template-columns:110px 1fr}}
 .ins{margin-bottom:18px}.als{display:flex;gap:10px;flex-wrap:wrap}.al{padding:10px 16px;border-radius:14px;font-size:14px;border:1px solid rgba(255,90,90,.3);background:rgba(255,255,255,.05)}.al b{margin-left:6px}
 .al.bad{background:rgba(255,26,46,.22);border-color:#ff3b3b}.al.warn{background:rgba(255,196,57,.14);border-color:#ffc439;color:#ffe3a0}.al.ok{background:rgba(125,255,176,.1);border-color:rgba(125,255,176,.4);color:#b9ffd6}
 .nx{display:flex;gap:12px;align-items:flex-end;height:140px}.nx div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.nx i{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffc9c4,#b30d1a)}.nx .full i{background:linear-gradient(180deg,#ff3b3b,#7a040d);box-shadow:0 0 16px rgba(255,26,46,.7)}.nx b{font-size:18px}.nx span{font-size:11px;color:#c98a90}
 .gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:9vh;text-align:center}.gate img{height:60px}.gate h2{font-family:Unbounded,var(--sans);margin:0}.gate p{color:#f1c9cc;margin:0}
 .pd{display:flex;gap:14px}.pd i{width:16px;height:16px;border-radius:50%;border:2px solid #ff8a8f}.pd i.on{background:#ff1a2e;border-color:#ff1a2e;box-shadow:0 0 14px #ff1a2e}
 .pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;margin:6px 0}.pad button{height:64px;border-radius:50%;font:600 22px var(--sans);color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,100,100,.35);cursor:pointer}.pad button:active{background:#ff1a2e}
+/* v5 menu card fix: donut stays inside its tile, title never goes under it */
+#site .plate{grid-template-columns:104px minmax(0,1fr) auto!important;column-gap:18px!important}
+#site .plate .ico,#site .plate .ico.pic{width:104px!important;height:104px!important;border-radius:24px!important;grid-row:1/4!important;align-self:start;display:grid;place-items:center;overflow:hidden!important;position:relative}
+#site .plate .ico.pic:not(.cp) img{width:86%!important;height:86%!important;object-fit:contain!important;margin:0!important;transform:none}
+#site .plate:hover .ico.pic:not(.cp) img{transform:scale(1.06) rotate(-6deg)}
+#site .plate .ico.pic.cp{overflow:visible!important}
+#site .plate .ico.pic.cp img{height:122px!important;width:auto!important;max-width:none!important;margin:0!important}
+#site .plate h3{grid-column:2!important;min-width:0;overflow-wrap:anywhere}
+#site .plate p,#site .plate p.ing,#site .plate .tags{grid-column:2/-1!important}
+@media(max-width:720px){
+ #site .plate{grid-template-columns:72px minmax(0,1fr) auto!important;column-gap:14px!important}
+ #site .plate .ico,#site .plate .ico.pic{width:72px!important;height:72px!important;border-radius:18px!important}
+ #site .plate .ico.pic.cp img{height:88px!important}
+ #site .plate p,#site .plate p.ing,#site .plate .tags{grid-column:1/-1!important}
+}
+#site .plate .ico.pic.dn img{width:92px!important;height:auto!important;max-width:none!important;aspect-ratio:464/368}
+@media(max-width:720px){#site .plate .ico.pic.dn img{width:62px!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
@@ -1110,20 +1127,22 @@ const O={
  cadd:{id:'Add coffee',type:'many',c:[['Add coffee to vanilla',1]]},
  sadd:{id:'Add on',type:'many',c:[['Extra bread',2],['Side of San Marzano marinara',1.5]]}
 };
-const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
+const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
 // id, cat, name, desc, price, veg, opts, icon, tag
 Object.assign(IC,{donut:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5 10c2 1 2.5 2.5 3.8 2.5s1.7-1.8 3.2-1.8 1.8 1.8 3.2 1.8S17 11 19 10"/><path d="M9 6.5l.8.6M15 6l-.6.8M7.5 16l1 .5M16 16.5l-.8-.6M12 18.5v.01"/>',shake:'<path d="M6 8h12l-1.5 12a1.5 1.5 0 0 1-1.5 1.3H9A1.5 1.5 0 0 1 7.5 20L6 8z"/><path d="M6 8c0-2 2-3 3.5-2.5C10 4 11.5 3.5 12.5 4.5 14 4 16 5 18 8"/><path d="M13 4.5l2-3"/><path d="M7 13h10"/>',pint:'<path d="M6 7h12l-1.2 13a1.5 1.5 0 0 1-1.5 1.3H8.7A1.5 1.5 0 0 1 7.2 20L6 7z"/><path d="M5 7h14"/><path d="M7 11h10M7.4 16h9.2"/>'});
 const ITEMS=[
 ['d_xmas','Doughnuts','Mini Dripped Marbled Green Red White','Our Christmas drip: a fresh mini doughnut with white icing and green and red marbled drizzle running down the sides.',0.99,1,[],'donut','Popular','1 mini doughnut','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
-['d_xmas_4','Doughnuts','Mini Dripped Marbled Green Red White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. Best value.',3.99,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
+['d_xmas_4','Doughnuts','Mini Dripped Marbled Green Red White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green and red marbled drip, sprinkles',['#1f8a3b','#c8102e','#ffffff']],
 ['d_bbpw','Doughnuts','Mini Dripped Marbled Black Blue Purple White','A bold night-sky drip. Black, blue and purple icing marbles over a white base on a soft, fluffy mini doughnut.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
-['d_bbpw_4','Doughnuts','Mini Dripped Marbled Black Blue Purple White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. Best value.',3.99,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
+['d_bbpw_4','Doughnuts','Mini Dripped Marbled Black Blue Purple White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, black, blue and purple marbled drip',['#111111','#2a5bd7','#7a3fb5','#ffffff']],
 ['d_row','Doughnuts','Mini Dripped Marbled Red Orange White','A warm sunset drip in red and orange over white icing, finished by hand.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
-['d_row_4','Doughnuts','Mini Dripped Marbled Red Orange White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. Best value.',3.99,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
+['d_row_4','Doughnuts','Mini Dripped Marbled Red Orange White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red and orange marbled drip',['#d62828','#f77f00','#ffffff']],
 ['d_fg','Doughnuts','Mini Dripped Marbled Fluorescent Green Black','Electric fluorescent green icing marbled with black, thick and glossy, over a soft mini doughnut. Hard to miss.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
-['d_fg_4','Doughnuts','Mini Dripped Marbled Fluorescent Green Black 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. Best value.',3.99,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
+['d_fg_4','Doughnuts','Mini Dripped Marbled Fluorescent Green Black 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, fluorescent green and black marbled drip',['#39ff14','#111111']],
 ['d_gpbw','Doughnuts','Mini Dripped Marbled Green Purple Black White','Green, purple and black icing dripped over a white coat. Loud, colorful and fun.',0.99,1,[],'donut','','1 mini doughnut','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
-['d_gpbw_4','Doughnuts','Mini Dripped Marbled Green Purple Black White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. Best value.',3.99,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
+['d_gpbw_4','Doughnuts','Mini Dripped Marbled Green Purple Black White 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99 = $3.96.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, green, purple and black marbled drip',['#1f8a3b','#7a3fb5','#111111','#ffffff']],
+['d_rwb','Doughnuts','Mini Dripped Marbled Red White Blue','Patriotic drip: red, white and blue icing marbled over a soft, fluffy mini doughnut.',0.99,1,[],'donut','Popular','1 mini doughnut','Mini yeast doughnut, vanilla icing, red, white and blue marbled drip',['#d8142f','#ffffff','#1e4fd0']],
+['d_rwb_4','Doughnuts','Mini Dripped Marbled Red White Blue 4-Pack','Four mini dripped marbled doughnuts in the same flavor, boxed for pickup. 4 × $0.99.',3.96,1,[],'donut','','4 mini doughnuts','Mini yeast doughnut, vanilla icing, red, white and blue marbled drip',['#d8142f','#ffffff','#1e4fd0']],
 ['c_cvc','Coffee','Iced Coco Vanilla Café','Iced espresso with cocoa and vanilla over milk. Smooth, chocolatey and sweet.',5.89,1,[],'glass','Popular','16 oz','Espresso, cocoa, vanilla, milk, ice'],
 ['c_cvcc','Coffee','Iced Coco Vanilla Caramel Café','Our cocoa vanilla café with a ribbon of caramel through the cup.',5.89,1,[],'glass','','16 oz','Espresso, cocoa, vanilla, caramel, milk, ice'],
 ['c_vaf','Coffee','Iced Vanilla Affogato Café','Cold espresso poured over a scoop of vanilla ice cream. Part coffee, part dessert.',5.89,1,[],'affo','','16 oz','Espresso, vanilla ice cream, milk, ice'],
@@ -1186,7 +1205,7 @@ function draw(){
  const L=ITEMS.filter(i=>(q?true:i.cat===cur)&&(!v||i.veg)&&(!p||i.tag==='Popular')&&(!q||(i.name+' '+i.desc+' '+i.ing).toLowerCase().includes(q)));
  if(!q)L.sort((a,b)=>(/_4$/.test(a.id)?1:0)-(/_4$/.test(b.id)?1:0));
  $('#count').textContent=L.length+' '+(L.length===1?'item':'items');
- let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const gk=i.cat==='Doughnuts'&&!q?(/_4$/.test(i.id)?'4-Packs':'Singles'):'';const gh=gk&&gk!==_g?`<h4 class="grp">${gk==='Singles'?'Singles · $1 each':'4-Packs · $3.99'}</h4>`:'';_g=gk||_g;const so=cfg.soldOut.includes(i.id);const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}${so?'<span class="tag hot">Sold out</span>':''}</div><span class="add" aria-hidden="true">+</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
+ let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const gk=i.cat==='Doughnuts'&&!q?(/_4$/.test(i.id)?'4-Packs':'Singles'):'';const gh=gk&&gk!==_g?`<h4 class="grp">${gk==='Singles'?'Singles · $1 each':'4-Packs · 4 × $0.99 = $3.96'}</h4>`:'';_g=gk||_g;const so=cfg.soldOut.includes(i.id);const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}${so?'<span class="tag hot">Sold out</span>':''}</div><span class="add" aria-hidden="true">+</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
 }
 $('#plates').addEventListener('click',e=>{const el=e.target.closest('.plate');if(el&&!el.classList.contains('so'))openSheet(el.dataset.id)});
 $('#plates').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('plate')){e.preventDefault();e.target.click()}});
@@ -1436,7 +1455,7 @@ function svgArea(pts,labels,w,h){
 function svgDonut(parts,total,label,fmt){fmt=fmt||money;
  const R=52,C=2*Math.PI*R;let off=0;const cols=['#ff2a3a','#efe6cf','#b30d1a','#ff8a8f','#7a040d','#ffc439'];
  const segs=total?parts.map((p,i)=>{const len=p.v/total*C;const e=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${cols[i%6]}" stroke-width="18" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"><title>${esc(p.n)}: ${fmt(p.v)}</title></circle>`;off+=len;return e}).join(''):'';
- return `<div class="dn"><svg viewBox="0 0 140 140"><circle r="${R}" cx="70" cy="70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18"/>${segs}<text x="70" y="68" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${fmt(total).replace('.00','')}</text><text x="70" y="84" text-anchor="middle" fill="#c98a90" font-size="9">${label}</text></svg><ul>${parts.map((p,i)=>`<li><i style="background:${cols[i%6]}"></i>${esc(p.n)}<b>${total?Math.round(p.v/total*100):0}%</b></li>`).join('')}</ul></div>`}
+ return `<div class="dnut"><svg viewBox="0 0 140 140"><circle r="${R}" cx="70" cy="70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18"/>${segs}<text x="70" y="68" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${fmt(total).replace('.00','')}</text><text x="70" y="84" text-anchor="middle" fill="#c98a90" font-size="9">${label}</text></svg><ul>${parts.map((p,i)=>`<li><i style="background:${cols[i%6]}"></i>${esc(p.n)}<b>${total?Math.round(p.v/total*100):0}%</b></li>`).join('')}</ul></div>`}
 function spark(a){const mx=Math.max(1,...a),n=a.length;if(n<2)return '';return `<svg viewBox="0 0 80 22" class="sp"><path d="${a.map((v,i)=>(i?'L':'M')+(i*80/(n-1)).toFixed(1)+' '+(20-v/mx*18).toFixed(1)).join(' ')}" fill="none" stroke="#ff6a5a" stroke-width="1.8"/></svg>`}
 function boardInsights(){
  const now=Date.now(),today=ymd(new Date()),td=AS.orders.filter(o=>o.pickupDate===today&&o.status!=='cancelled');
@@ -1595,7 +1614,7 @@ draw();updateBadges();
 })();
 
 // featured carousel
-(function FEAT(){const T={d_xmas:['#e3efe0','Doughnut'],d_bbpw:['#e3e6f6','Doughnut'],d_row:['#f8e1d2','Doughnut'],d_fg:['#e6f6d6','Doughnut'],d_gpbw:['#ece3f3','Doughnut'],c_cvc:['#efe0cb','Iced coffee'],c_cvcc:['#f3e0bd','Iced coffee'],c_vaf:['#ead9c9','Iced coffee'],c_tira:['#efe6d6','Iced coffee'],c_ghir:['#ecd8c8','Iced coffee']};
+(function FEAT(){const T={d_xmas:['#e3efe0','Doughnut'],d_bbpw:['#e3e6f6','Doughnut'],d_row:['#f8e1d2','Doughnut'],d_fg:['#e6f6d6','Doughnut'],d_gpbw:['#ece3f3','Doughnut'],d_rwb:['#e3e6f6','Doughnut'],c_cvc:['#efe0cb','Iced coffee'],c_cvcc:['#f3e0bd','Iced coffee'],c_vaf:['#ead9c9','Iced coffee'],c_tira:['#efe6d6','Iced coffee'],c_ghir:['#ecd8c8','Iced coffee']};
  const tr=document.getElementById('ftrack');if(!tr)return;
  tr.innerHTML=Object.keys(T).map(id=>{const it=ITEMS.find(x=>x.id===id);const p=PM[id];if(!it||!p)return'';return`<button class="fc ${p[1]==='cp'?'cup':''}" data-id="${id}" aria-label="${esc(it.name)}, ${money(it.price)}"><div class="fi" style="--t:${T[id][0]}"><img src="img/${p[0]}.png" alt="" loading="lazy"></div><div class="fb"><small>${T[id][1]}</small><h3>${esc(it.name.replace('Mini Dripped Marbled ','').replace(/^Iced /,''))}</h3><div class="fr"><span class="fp">${money(it.price)}</span><span class="fa">+</span></div></div></button>`}).join('');
  tr.addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)openSheet(b.dataset.id)});
