@@ -1034,6 +1034,22 @@ body:after{opacity:1}
 .tab,.chip{border-color:rgba(205,211,222,.3)!important}
 #site .plate .ico.pic.pz img{width:330px!important;max-width:92%!important;height:auto!important}
 @media(max-width:720px){#site .plate .ico.pic.pz img{width:230px!important}}
+/* v8: card footer + limits + admin limits */
+#site .plate .foot{grid-column:1/-1!important;grid-row:auto!important;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(205,211,222,.2)}
+#site .plate .foot .add{position:static!important;grid-column:auto!important;grid-row:auto!important;width:auto!important;height:40px!important;padding:0 20px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;font:600 12px/1 var(--hf,Jost,sans-serif);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin:0!important;transform:none!important;flex:none}
+#site .plate.so .foot .add{opacity:.45;filter:grayscale(1)}
+#site .plate .lim{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;max-width:240px}
+#site .plate .lim i{display:block;height:5px;border-radius:5px;background:rgba(205,211,222,.18);position:relative;overflow:hidden}
+#site .plate .lim i:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,100%);background:linear-gradient(90deg,#9aa0aa,#f1f3f6);border-radius:5px}
+#site .plate .lim.low i:after{background:linear-gradient(90deg,#c8102e,#ff5a5a)}
+#site .plate .lim.out i:after{width:0}
+#site .plate .lim em{font-style:normal;font:600 10.5px/1 var(--hf,Jost,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:rgba(232,236,242,.78)}
+#site .plate .lim.low em{color:#ff8a8a}#site .plate .lim.out em{color:#ff6b6b}
+#site .plate p,#site .plate .ing,#site .plate .tags{grid-column:1/-1!important}
+.lims{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.lrow{display:grid;grid-template-columns:1fr auto 78px;gap:10px;align-items:center;padding:8px 12px;border:1px solid rgba(205,211,222,.2);border-radius:12px;background:rgba(255,255,255,.04)}
+.lrow span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow em{font-style:normal;font-size:12px;opacity:.7}
+.lrow input{width:78px;padding:8px;border-radius:10px;border:1px solid rgba(205,211,222,.3);background:rgba(0,0,0,.35);color:#fff;text-align:center;font:600 14px Jost,sans-serif}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
@@ -1163,7 +1179,7 @@ const O={
  cadd:{id:'Add coffee',type:'many',c:[['Add coffee to vanilla',1]]},
  sadd:{id:'Add on',type:'many',c:[['Extra bread',2],['Side of San Marzano marinara',1.5]]}
 };
-const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp'],i_shake:['cup5','cp'],i_pint:['cup6','cp'],marg:['pz0','pz'],pepp:['pz1','pz'],diav:['pz2','pz'],quat:['pz3','pz'],mush:['pz4','pz'],arug:['pz5','pz'],bianca:['pz6','pz']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
+const PM={d_xmas:['don0','dn'],d_bbpw:['don1','dn'],d_row:['don2','dn'],d_fg:['don3','dn'],d_gpbw:['don4','dn'],d_rwb:['don5','dn'],c_cvc:['cup0','cp'],c_cvcc:['cup1','cp'],c_vaf:['cup2','cp'],c_tira:['cup3','cp'],c_ghir:['cup4','cp'],i_shake:['cup5','cp'],vicki:['pz7','pz'],john:['pz8','pz'],i_pint:['pint','cp']};const PIC=id=>PM[id.replace(/_4$/,'')]||null;
 // id, cat, name, desc, price, veg, opts, icon, tag
 Object.assign(IC,{donut:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5 10c2 1 2.5 2.5 3.8 2.5s1.7-1.8 3.2-1.8 1.8 1.8 3.2 1.8S17 11 19 10"/><path d="M9 6.5l.8.6M15 6l-.6.8M7.5 16l1 .5M16 16.5l-.8-.6M12 18.5v.01"/>',shake:'<path d="M6 8h12l-1.5 12a1.5 1.5 0 0 1-1.5 1.3H9A1.5 1.5 0 0 1 7.5 20L6 8z"/><path d="M6 8c0-2 2-3 3.5-2.5C10 4 11.5 3.5 12.5 4.5 14 4 16 5 18 8"/><path d="M13 4.5l2-3"/><path d="M7 13h10"/>',pint:'<path d="M6 7h12l-1.2 13a1.5 1.5 0 0 1-1.5 1.3H8.7A1.5 1.5 0 0 1 7.2 20L6 7z"/><path d="M5 7h14"/><path d="M7 11h10M7.4 16h9.2"/>'});
 const ITEMS=[
@@ -1186,19 +1202,25 @@ const ITEMS=[
 ['c_ghir','Coffee','Ghirardelli Coco Vanilla Latte','A creamy latte made with Ghirardelli chocolate and vanilla over steamed milk.',5.89,1,[],'cappu','','16 oz','Espresso, Ghirardelli chocolate, vanilla, steamed milk'],
 ['i_shake','Ice Cream','Vanilla Bean Dream Shake','A thick, cold shake blended from our Vanilla Bean Dream ice creme by Lè Crème and milk. Add coffee to the vanilla in the notes if you like.',7.99,1,[],'shake','Popular','16 oz','Vanilla bean ice cream, milk'],
 ['i_pint','Ice Cream','Vanilla Bean Dream Pint','A full pint of Vanilla Bean Dream ice creme by Lè Crème to take home. Add coffee to the vanilla in the notes if you like.',9.99,1,[],'pint','','1 pint (16 oz)','Cream, milk, sugar, vanilla bean'],
-['marg','Pizza','Margherita','Our slow-proofed dough, San Marzano tomatoes, Grande mozzarella and organic basil, baked until the crust blisters.',15,1,['psize','ptop'],'pizza','Popular'],
-['pepp','Pizza','Pepperoni','Crisp-edged pepperoni, Grande mozzarella and San Marzano tomato sauce on our classic crust. Simple and satisfying.',17,0,['psize','ptop'],'slice'],
-['diav','Pizza','Spicy Salami','Spicy salami, Grande mozzarella and San Marzano tomato, finished with a swirl of chili honey for heat that sweetens.',18,0,['psize','ptop'],'slice','Spicy'],
-['quat','Pizza','Four Cheese','Grande mozzarella, gorgonzola, fontina and Pecorino Romano on a white base with black pepper. Rich and bubbling.',19,1,['psize','ptop'],'cheese','Popular'],
-['mush','Pizza','Mushroom','Roasted wild mushrooms, Grande mozzarella, garlic and thyme with a little truffle oil.',18,1,['psize','ptop'],'mush'],
-['arug','Pizza','Prosciutto & Arugula','San Marzano tomato and Grande mozzarella baked first, then topped with prosciutto, fresh arugula and shaved Pecorino Romano.',20,0,['psize','ptop'],'leaf'],
-['bianca','Pizza','White Pizza','No tomato: ricotta, Grande mozzarella, roasted garlic, lemon zest and olive oil. Light, bright and creamy.',17,1,['psize','ptop'],'bowl'],
+['vicki','Pizza','Grandma Vicki’s Upside Down Pizza Pie','Grandma’s secret, built backwards on purpose. Grande cheese and sharp Pecorino Romano go down first, then a blanket of hand-crushed San Marzano tomatoes seals the top, all on our custom dough recipe. It bakes until the bottom shatters crisp and golden, so every bite is rich, tangy and gloriously crunchy.',11.99,1,[],'pizza','Popular','10 inch','San Marzano tomatoes, Pecorino Romano, Grande cheese, custom house dough',['#c8102e','#f4ecd6','#d9a35a']],
+['john','Pizza','Grandpa John’s NYC Classic Pizza Pie','Straight from the five boroughs: a hand-stretched crust with a blistered, chewy edge, a bright and simple tomato sauce, and a generous blanket of mozzarella baked hot until it bubbles and browns in spots. No gimmicks, just the pie you grew up folding in half.',11.99,1,[],'pizza','','10 inch','House dough, tomato sauce, mozzarella',['#c8102e','#f4ecd6','#d9a35a']],
 ].map(r=>({id:r[0],cat:r[1],name:r[2],desc:r[3],price:r[4],veg:r[5],opts:r[6],icon:r[7],tag:r[8]||'',size:r[9]||'',ing:r[10]||'',sw:r[11]||[]}));
 const CATS=['Doughnuts','Coffee','Ice Cream','Pizza'];
 const COL={Doughnuts:'#a88b55',Coffee:'#5a150f',Starters:'#3d4a2a',Pizza:'#b9583a','Ice Cream':'#7a5a2b'};
 const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const defLim=i=>i.cat==='Doughnuts'?(/_4$/.test(i.id)?12:48):i.cat==='Coffee'?40:i.id==='i_pint'?12:i.cat==='Ice Cream'?24:10;
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nameId=Object.fromEntries(ITEMS.map(i=>[i.name,i.id]));
+function computeUsed(list){const t=todayKey(),c={};(list||[]).forEach(o=>{if(o.status==='cancelled')return;const d=new Date(o.createdAt);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(k!==t)return;(o.items||[]).forEach(l=>{const id=l.id||nameId[l.name];if(id)c[id]=(c[id]||0)+l.qty})});return {date:t,c}}
+const limOf=id=>{const i=byId[id];if(!i)return null;const v=cfg.limits&&cfg.limits[id];if(v===0)return null;return v!=null?v:defLim(i)};
+let usedC={};
+function refreshUsed(){if(mode==='local'||isAdmin&&typeof AS!=='undefined'&&AS.loaded){usedC=computeUsed(mode==='local'?LS.g('jv_orders',[]):AS.orders).c}else usedC=(cfg.used&&cfg.used.date===todayKey())?cfg.used.c:{}}
+const inCartQ=id=>(typeof cart!=='undefined'?cart:[]).filter(l=>l.id===id).reduce((a,l)=>a+l.qty,0);
+const leftOf=id=>{const l=limOf(id);return l==null?null:Math.max(0,l-(usedC[id]||0)-inCartQ(id))};
+const leftRaw=id=>{const l=limOf(id);return l==null?null:Math.max(0,l-(usedC[id]||0))};
+
 /* ===== config ===== */
-const DEF={paused:false,published:false,open:'11:00',close:'20:00',slot:15,lead:30,days:[0,1,2,3,4,5,6],tax:8.375,banner:'',soldOut:[],cap:6,sched:null,closed:[]};
+const DEF={paused:false,published:false,open:'11:00',close:'20:00',slot:15,lead:30,days:[0,1,2,3,4,5,6],tax:8.375,banner:'',soldOut:[],cap:6,sched:null,closed:[],limits:{},used:null};
 const dayCfg=d=>(cfg.sched&&cfg.sched[d])||{on:cfg.days.includes(d),open:cfg.open,close:cfg.close};
 let cfg={...DEF};
 /* ===== stores ===== */
@@ -1232,16 +1254,16 @@ const Store={
   subs.cfg.push(cb);cb(LS.g('jv_config',null))}
 };
 /* ===== menu render ===== */
-let cur='Doughnuts';
+let cur='All';
 const tabs=$('#tabs');
-CATS.forEach(k=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>{cur=k;draw()};b.dataset.k=k;tabs.appendChild(b)});
+['All',...CATS].forEach(k=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>{cur=k;draw()};b.dataset.k=k;tabs.appendChild(b)});
 function draw(){
  $$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===cur));
  const v=$('#veg').checked,p=$('#pop').checked,q=$('#q').value.trim().toLowerCase();
- const L=ITEMS.filter(i=>(q?true:i.cat===cur)&&(!v||i.veg)&&(!p||i.tag==='Popular')&&(!q||(i.name+' '+i.desc+' '+i.ing).toLowerCase().includes(q)));
- if(!q)L.sort((a,b)=>(/_4$/.test(a.id)?1:0)-(/_4$/.test(b.id)?1:0));
+ const L=ITEMS.filter(i=>(q||cur==='All'?true:i.cat===cur)&&(!v||i.veg)&&(!p||i.tag==='Popular')&&(!q||(i.name+' '+i.desc+' '+i.ing).toLowerCase().includes(q)));
+ if(!q)L.sort((a,b)=>(cur==='All'?CATS.indexOf(a.cat)-CATS.indexOf(b.cat):0)||(/_4$/.test(a.id)?1:0)-(/_4$/.test(b.id)?1:0));refreshUsed();
  $('#count').textContent=L.length+' '+(L.length===1?'item':'items');
- let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const gk=i.cat==='Doughnuts'&&!q?(/_4$/.test(i.id)?'4-Packs':'Singles'):'';const gh=gk&&gk!==_g?`<h4 class="grp">${gk==='Singles'?'Singles · $1 each':'4-Packs · $3.96 each'}</h4>`:'';_g=gk||_g;const so=cfg.soldOut.includes(i.id);const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}${so?'<span class="tag hot">Sold out</span>':''}</div><span class="add" aria-hidden="true">+</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
+ let _g='';$('#plates').innerHTML=L.length?L.map((i,n)=>{const dsub=/_4$/.test(i.id)?'4-Packs · $3.96 each':'Singles · $1 each';const gk=q?'':cur==='All'?(i.cat==='Doughnuts'?'Doughnuts · '+dsub:i.cat):(i.cat==='Doughnuts'?dsub:'');const gh=gk&&gk!==_g?`<h4 class="grp">${gk}</h4>`:'';_g=gk||_g;const lf=leftRaw(i.id);const so=cfg.soldOut.includes(i.id)||lf===0;const pk=PIC(i.id);return gh+`<div class="plate${so?' so':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}, ${money(i.price)}" style="animation-delay:${n*50}ms;--c:${COL[i.cat]}"><div class="ico${pk?` pic ${pk[1]}`:``}">${pk?`<img src="img/${pk[0]}.png" alt="" loading="lazy">`:S(IC[i.icon]||IC.cup)}</div><h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span><p>${esc(i.desc)}</p>${i.ing?`<p class="ing"><b>Ingredients:</b> ${esc(i.ing)}</p>`:''}<div class="tags">${i.sw.length?`<span class="sw">${i.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${i.size?`<span class="tag sz">${esc(i.size)}</span>`:''}${i.tag==='Popular'?'<span class="tag pop">Popular</span>':''}${i.tag==='Spicy'?'<span class="tag hot">Spicy</span>':''}${i.veg?'<span class="tag">Vegetarian</span>':''}</div><div class="foot">${(()=>{const l=limOf(i.id);if(l==null)return'';const pc=Math.round(lf/l*100);return `<span class="lim${lf===0?' out':lf<=Math.max(2,l*.2)?' low':''}"><i style="--p:${pc}%"></i><em>${lf===0?'Sold out for today':'Limited · '+lf+' left today'}</em></span>`})()}<span class="add" aria-hidden="true">${so?'Unavailable':'+ Add'}</span></div></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">No matches. Try another search.</p>';
 }
 $('#plates').addEventListener('click',e=>{const el=e.target.closest('.plate');if(el&&!el.classList.contains('so'))openSheet(el.dataset.id)});
 $('#plates').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('plate')){e.preventDefault();e.target.click()}});
@@ -1252,7 +1274,7 @@ const saveCart=()=>LS.s('jv_cart',cart);
 const lineTotal=l=>l.unit*l.qty;
 const subtotal=()=>cart.reduce((s,l)=>s+lineTotal(l),0);
 const count=()=>cart.reduce((s,l)=>s+l.qty,0);
-function addLine(it,sel,qty,note){
+function addLine(it,sel,qty,note){const lf=leftOf(it.id);if(lf!=null){if(lf<=0){toast('Sold out for today');return}qty=Math.min(qty,lf)}
  const names=[];let unit=it.price;
  it.opts.forEach(k=>{const g=O[k];(sel[k]||[]).forEach(ci=>{names.push(g.c[ci][0]);unit+=g.c[ci][1]})});
  const key=it.id+'|'+names.join(',')+'|'+(note||'');
@@ -1281,7 +1303,7 @@ function renderSheet(){
 }
 $('#sheet').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
  if(act==='closeSheet')closeSheet();
- if(act==='sq'){sh.note=$('#snote').value;sh.qty=Math.max(1,Math.min(20,sh.qty+(+a.dataset.d)));renderSheet()}
+ if(act==='sq'){sh.note=$('#snote').value;{const lf=leftOf(sh.it.id);sh.qty=Math.max(1,Math.min(lf==null?20:Math.max(1,lf),20,sh.qty+(+a.dataset.d)))};renderSheet()}
  if(act==='sheetAdd'){sh.note=$('#snote').value;const nm=sh.it.name,q=sh.qty;addLine(sh.it,sh.sel,sh.qty,sh.note.trim());closeSheet();toast(q+' × '+nm+' added');pulse()}});
 $('#sheet').addEventListener('change',e=>{const i=e.target.closest('input[data-g]');if(!i)return;const k=i.dataset.g,c=+i.dataset.c,g=O[k];sh.note=$('#snote').value;
  if(g.type==='one')sh.sel[k]=[c];else{const s=sh.sel[k];sh.sel[k]=i.checked?[...s,c]:s.filter(x=>x!==c)}renderSheet()});
@@ -1379,7 +1401,7 @@ async function placeOrder(btn){
  const now=Date.now();const [y,m,d]=CO.date.split('-').map(Number),[h,mi]=CO.time.split(':').map(Number);
  const o={id:'o'+now.toString(36)+Math.random().toString(36).slice(2,6),no:newNo(),createdAt:now,status:'new',name:CO.name.trim(),phone:CO.phone.trim(),email:CO.email.trim(),vehicle:CO.vehicle.trim(),notes:CO.notes.trim(),
   pickupDate:CO.date,pickupTime:CO.time,pickupTs:new Date(y,m-1,d,h,mi).getTime(),
-  items:cart.map(l=>({name:l.name,opts:l.opts,qty:l.qty,unit:l.unit,note:l.note})),subtotal:subtotal(),tax:taxAmt(),tip:tipAmt(),total:totalAmt(),
+  items:cart.map(l=>({id:l.id,name:l.name,opts:l.opts,qty:l.qty,unit:l.unit,note:l.note})),subtotal:subtotal(),tax:taxAmt(),tip:tipAmt(),total:totalAmt(),
   pay:CO.pay,paid:false,history:[{s:'new',t:now}]};
  let where='local';try{where=await Store.add(o)}catch(e){CO.err='Something went wrong. Please try again.';renderDrawer();return}
  CO.placed={o,where};if(wantPP){try{window.open(ppUrl(o),'_blank','noopener')}catch(e){}}cart=[];saveCart();updateBadges();renderDrawer();
@@ -1549,7 +1571,7 @@ function customersView(){
  return `<div class="tb"><input type="search" id="a-q" placeholder="Search customers" value="${esc(AS.q)}"></div><div class="tbl cust"><div class="tr th"><span>Customer</span><span>Contact</span><span>Orders</span><span>Spent</span><span>Favorite</span><span>Last order</span></div>${L.map(x=>{const f=Object.entries(x.items).sort((a,b)=>b[1]-a[1])[0];return `<div class="tr"><span><b>${esc(x.name)}</b></span><span>${esc(x.phone)}<small>${esc(x.email||'')}</small></span><span>${x.n}</span><span>${money(x.spent)}</span><span>${f?esc(f[0]):'—'}</span><span>${ago(x.last)}</span></div>`}).join('')||'<div class="none big">No customers yet.</div>'}</div>`}
 function menuView(){
  const cats=[...new Set(ITEMS.map(i=>i.cat))];
- return `<div class="set"><section class="card wide"><h4>Menu & availability</h4><p class="muted">Use the switch to turn an item off. Off items show as sold out and can't be ordered. Changes go live right away.</p></section>${cats.map(ct=>`<section class="card"><h4>${esc(ct)}<span class="cb"><button class="a-btn" data-a="mcat" data-v="${esc(ct)}" data-on="1">All on</button><button class="a-btn" data-a="mcat" data-v="${esc(ct)}" data-on="0">All off</button></span></h4><div class="mrows">${ITEMS.filter(i=>i.cat===ct).map(i=>{const so=cfg.soldOut.includes(i.id);return `<button class="mrow${so?' off':''}" data-a="msold" data-v="${i.id}"><span>${esc(i.name)}</span><b>${money(i.price)}</b><span class="tgl${so?'':' on'}" role="switch" aria-checked="${!so}"><i></i></span><em>${so?'Off · sold out':'On'}</em></button>`}).join('')}</div></section>`).join('')}</div>`}
+ return `<div class="set"><section class="card wide"><h4>Menu & availability</h4><p class="muted">Use the switch to turn an item off. Off items show as sold out and can't be ordered. Changes go live right away.</p></section><section class="card wide"><h4>Daily limits <small class="muted">· one per product, resets each day</small></h4><p class="muted">Set how many of each product you will make today. Customers see how many are left and can't order more. Enter 0 for no limit.</p><div class="lims">${ITEMS.map(i=>{const u=computeUsed(AS.orders).c[i.id]||0;const l=limOf(i.id);return `<label class="lrow"><span>${esc(i.name)}</span><em>${u} sold</em><input type="number" min="0" max="999" inputmode="numeric" data-lim="${i.id}" value="${l==null?0:l}"></label>`}).join('')}</div></section>${cats.map(ct=>`<section class="card"><h4>${esc(ct)}<span class="cb"><button class="a-btn" data-a="mcat" data-v="${esc(ct)}" data-on="1">All on</button><button class="a-btn" data-a="mcat" data-v="${esc(ct)}" data-on="0">All off</button></span></h4><div class="mrows">${ITEMS.filter(i=>i.cat===ct).map(i=>{const so=cfg.soldOut.includes(i.id);return `<button class="mrow${so?' off':''}" data-a="msold" data-v="${i.id}"><span>${esc(i.name)}</span><b>${money(i.price)}</b><span class="tgl${so?'':' on'}" role="switch" aria-checked="${!so}"><i></i></span><em>${so?'Off · sold out':'On'}</em></button>`}).join('')}</div></section>`).join('')}</div>`}
 function exportCsv(){
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const rows=[['Order','Created','Pickup date','Pickup time','Name','Phone','Email','Vehicle','Items','Subtotal','Tax','Tip','Total','Payment','Paid','Status','Notes']];
@@ -1588,11 +1610,11 @@ function aClick(e){
  else if(act==='save'){collect();if(!draft.days.length){aToast('Pick at least one open day');return}
   Store.setCfg(draft).then(()=>{draft=null;aToast('Settings saved')}).catch(()=>aToast('Could not save settings'))}
 }
-function aInput(e){if(e.target.id==='a-q'){AS.q=e.target.value;aRender()}}
+function aInput(e){if(e.target.dataset&&e.target.dataset.lim&&e.type==='change'){const n={...cfg,limits:{...(cfg.limits||{}),[e.target.dataset.lim]:Math.max(0,Math.min(999,parseInt(e.target.value)||0))}};Store.setCfg(n).then(()=>aToast('Limit saved')).catch(()=>aToast('Could not save'));return}if(e.target.id==='a-q'){AS.q=e.target.value;aRender()}}
 function onOrders(list){
  const ids=new Set(list.map(o=>o.id));
  if(AS.seen){const fresh=list.filter(o=>!AS.seen.has(o.id)&&o.status==='new');if(fresh.length){chime();aToast('New order '+fresh[0].no+' · '+fresh[0].name);fresh.forEach(o=>o._new=true);document.title='('+fresh.length+') New order · John & Vicki’s';setTimeout(()=>{document.title='John & Vicki’s Orders';fresh.forEach(o=>o._new=false)},6000)}}
- AS.seen=ids;AS.orders=list.map(o=>({...o,_new:(AS.orders.find(x=>x.id===o.id)||{})._new}));AS.loaded=true;
+ AS.seen=ids;AS.orders=list.map(o=>({...o,_new:(AS.orders.find(x=>x.id===o.id)||{})._new}));AS.loaded=true;if(mode==='db'&&isAdmin){const u=computeUsed(AS.orders);if(JSON.stringify(u)!==JSON.stringify(cfg.used)){cfg.used=u;Store.setCfg({...cfg}).catch(()=>{})}}
  if(document.body.classList.contains('admin'))aRender();
 }
 function route(){
