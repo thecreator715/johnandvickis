@@ -1072,6 +1072,20 @@ body:after{opacity:1}
  .fc:nth-child(6){grid-column:span 2!important}
  .fc:nth-child(6) .fi img{height:128px!important;width:auto!important}
 }
+/* v10: item sheet centered */
+#sheet .s-head{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important;padding-top:6px!important}
+#sheet .s-head .ico{width:100%!important;height:auto!important;min-height:0!important;background:radial-gradient(closest-side at 50% 52%,rgba(222,227,236,.28),transparent)!important;box-shadow:none!important;border-radius:0!important;display:grid;place-items:center;padding:4px 0}
+#sheet .s-head .ico img{height:190px;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+#sheet .s-head .ico.pic.dn img,#sheet .s-head .ico.pic.pz img{height:auto;width:min(300px,80%)}
+#sheet .s-head .ico svg{width:84px;height:84px;padding:22px;border-radius:50%;background:linear-gradient(145deg,#ff3b3b,#8a0610);box-sizing:content-box}
+#sheet .s-head .st{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#sheet .s-head h3{font-size:clamp(20px,5.4vw,26px)!important;line-height:1.15!important;margin:0!important}
+#sheet .s-head .spx{position:static!important;font:600 15px var(--sans,Jost,sans-serif);color:#e9edf3!important;letter-spacing:.04em}
+#sheet .s-desc,#sheet .s-ing{text-align:center!important}
+#sheet fieldset:has(#snote){border:0!important;padding:0!important}
+#sheet .s-foot .btn{white-space:nowrap;letter-spacing:.08em!important;font-size:12.5px!important;padding-left:14px!important;padding-right:14px!important}
+#sheet .s-head .ico:before,#sheet .s-head .ico:after{display:none!important}
+#sheet .s-head .ico.cp img{height:240px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap"></head>
 <body>
@@ -1319,8 +1333,8 @@ function sheetPrice(){const {it,sel,qty}=sh;let u=it.price;it.opts.forEach(k=>(s
 function renderSheet(){
  const {it,sel,qty,note}=sh;
  $('#sheet').innerHTML=`<button class="x" data-a="closeSheet" aria-label="Close">×</button>
- <div class="s-head" style="--c:${COL[it.cat]}"><div class="ico">${S(IC[it.icon]||IC.cup)}</div><div><span class="eyebrow">${it.cat}</span><h3>${esc(it.name)}</h3></div></div>
- <p class="s-desc">${esc(it.desc)}</p>${it.ing?`<p class="s-ing"><b>Ingredients:</b> ${esc(it.ing)}</p>`:''}${it.size?`<p class="s-ing"><b>Size:</b> ${esc(it.size)}</p>`:''}
+ <div class="s-head" style="--c:${COL[it.cat]}">${(()=>{const pk=PIC(it.id);return `<div class="ico${pk?` pic ${pk[1]}`:''}">${pk?`<img src="img/${pk[0]}.png" alt="">`:S(IC[it.icon]||IC.cup)}</div>`})()}<div class="st"><span class="eyebrow">${it.cat}</span><h3>${esc(it.name)}</h3><b class="spx">${money(it.price)}${it.size?` · ${esc(it.size)}`:''}</b></div></div>
+ <p class="s-desc">${esc(it.desc)}</p>${it.ing?`<p class="s-ing"><b>Ingredients:</b> ${esc(it.ing)}</p>`:''}
  <div class="s-body">${it.opts.map(k=>{const g=O[k];return `<fieldset><legend>${g.id}${g.req?'<i>Required</i>':'<i>Optional</i>'}</legend>${g.c.map((c,ci)=>{const on=(sel[k]||[]).includes(ci);return `<label class="opt${on?' on':''}"><input type="${g.type==='one'?'radio':'checkbox'}" name="${k}" data-g="${k}" data-c="${ci}" ${on?'checked':''}><span class="mk"></span><span class="on">${c[0]}</span><span class="op">${c[1]?'+'+money(c[1]):''}</span></label>`}).join('')}</fieldset>`}).join('')}
  <fieldset><legend>Notes<i>Optional</i></legend><textarea id="snote" rows="2" maxlength="140" placeholder="Notes: flavor, add coffee, allergies…">${esc(note)}</textarea></fieldset></div>
  <div class="s-foot"><div class="qty"><button data-a="sq" data-d="-1" aria-label="Fewer">−</button><output>${qty}</output><button data-a="sq" data-d="1" aria-label="More">+</button></div><button class="btn big" data-a="sheetAdd">Add to order · ${money(sheetPrice())}</button></div>`;
